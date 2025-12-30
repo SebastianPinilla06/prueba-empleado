@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://example.com/empleado"
+    targetNamespace="http://example.com/empleado">
+
+    <!-- DATA TYPES -->
+    <types>
+        <xsd:schema targetNamespace="http://example.com/empleado">
+
+            <xsd:element name="EmpleadoRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="nombres" type="xsd:string"/>
+                        <xsd:element name="apellidos" type="xsd:string"/>
+                        <xsd:element name="tipoDocumento" type="xsd:string"/>
+                        <xsd:element name="numeroDocumento" type="xsd:string"/>
+                        <xsd:element name="fechaNacimiento" type="xsd:date"/>
+                        <xsd:element name="fechaVinculacion" type="xsd:date"/>
+                        <xsd:element name="cargo" type="xsd:string"/>
+                        <xsd:element name="salario" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="EmpleadoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="mensaje" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <!-- MESSAGES -->
+    <message name="EmpleadoRequestMessage">
+        <part name="parameters" element="tns:EmpleadoRequest"/>
+    </message>
+
+    <message name="EmpleadoResponseMessage">
+        <part name="parameters" element="tns:EmpleadoResponse"/>
+    </message>
+
+    <!-- PORT -->
+    <portType name="EmpleadoPortType">
+        <operation name="guardarEmpleado">
+            <input message="tns:EmpleadoRequestMessage"/>
+            <output message="tns:EmpleadoResponseMessage"/>
+        </operation>
+    </portType>
+
+    <!-- BINDING -->
+    <binding name="EmpleadoBinding" type="tns:EmpleadoPortType">
+        <soap:binding style="document"
+            transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="guardarEmpleado">
+            <soap:operation soapAction="guardarEmpleado"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <!-- SERVICE -->
+    <service name="EmpleadoService">
+        <port name="EmpleadoPort" binding="tns:EmpleadoBinding">
+            <soap:address location="http://localhost:8082/ws"/>
+        </port>
+    </service>
+
+</definitions>
